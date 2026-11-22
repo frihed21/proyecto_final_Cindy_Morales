@@ -5,7 +5,7 @@ const PRODUCTNAME = ['Blue Top','Stylish Dress','Sleeveless Dress','Madame Top F
 
 test.describe('Tienda Virtual', () => {
 for (const productName of PRODUCTNAME) {
-    test(`CP-SHOP-01:Agregar producto al carrito: ${productName}`, async ({ homePage, productPage, cartPage }) => {
+    test(`CP-TIENDA-01:Agregar producto al carrito: ${productName}`, async ({ homePage, productPage, cartPage }) => {
         // Abrir la página del producto
         await homePage.openProduct(productName);
         // Validar el nombre del producto
@@ -22,6 +22,29 @@ for (const productName of PRODUCTNAME) {
         await expect(cartPage.quantityOf(productName)).toHaveText('1');
     });
   }
+
+  test("CP-TIENDA-02: agregar dos productos distintos al carrito", async ({
+    homePage,
+    productPage,
+    cartPage,
+  }) => {
+    const [productA, productB] = products;
+
+    await homePage.openProduct(productA);
+    await productPage.addToCart();
+    await expect(productPage.confirmation).toBeVisible();
+
+    await homePage.goto();
+    await homePage.openProduct(productB);
+    await productPage.addToCart();
+    await expect(productPage.confirmation).toBeVisible();
+
+    await productPage.openCart();
+    await expect(cartPage.rowFor(productA)).toBeVisible();
+    await expect(cartPage.rowFor(productB)).toBeVisible();
+    await expect(cartPage.quantityOf(productA)).toHaveValue("1");
+    await expect(cartPage.quantityOf(productB)).toHaveValue("1");
+  });
 });
 
 /*test.describe('Tienda Virtual', () => {

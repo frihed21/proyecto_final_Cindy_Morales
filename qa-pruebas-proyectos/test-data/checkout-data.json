@@ -1,0 +1,10 @@
+{
+  "product": "Sleeveless Dress",
+   "bankTransfer": {
+     "accountName": "CUENTA TEST",
+    "accountNumber": "19999999999",
+    "paymentcvc": "321",
+    "paymentexpire": "12",
+    "paymentyear": "2030"
+  }
+}
